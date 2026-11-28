@@ -75,3 +75,28 @@ body {
   color: #7a6a95;
   font-style: italic;
 }
+.page { flex: 1; padding-bottom: 40px; }
+
+.panel {
+  max-width: 640px;
+  margin: 40px auto 0;
+  padding: 32px 28px;
+  background: #fff;
+  border-radius: 12px;
+  border-top: 4px solid var(--violet);
+  box-shadow: 0 4px 14px rgba(108, 63, 197, 0.12);
+  text-align: center;
+}
+.panel h1, .panel h2 { color: var(--violet); margin-bottom: 12px; }
+.panel p { color: #5a4d70; line-height: 1.6; margin: 6px 0; }
+
+.btn-link {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 9px 20px;
+  background: var(--violet);
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.btn-link:hover { background: var(--violet-fonce); }

@@ -1,0 +1,4 @@
+.detail-etudiant img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--violet-clair); margin: 8px 0 16px; }
+.retour-link { display: inline-block; margin-bottom: 18px; padding: 7px 16px; background: var(--violet-doux); color: var(--violet-fonce); border-radius: 8px; text-decoration: none; }
+.detail-etudiant .infos { text-align: left; max-width: 360px; margin: 0 auto; }
+.detail-etudiant strong { color: var(--violet-fonce); }

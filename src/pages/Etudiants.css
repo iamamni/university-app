@@ -1,0 +1,7 @@
+.etudiants h1 { text-align: center; color: var(--violet); margin-top: 30px; }
+.actions { display: flex; justify-content: center; gap: 12px; padding: 20px 20px 0; }
+.btn-toggle { padding: 10px 20px; background: var(--violet); color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+.btn-toggle:hover { background: var(--violet-fonce); }
+.search { width: 320px; padding: 10px 14px; border: 1px solid var(--violet-clair); border-radius: 8px; }
+.liste { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; padding: 30px 20px 0; }
+.vide { color: #7a6a95; font-style: italic; }

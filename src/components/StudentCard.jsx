@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./StudentCard.css";
 import defaultImage from "../assets/react.svg";
 
@@ -55,9 +56,9 @@ function StudentCard(props) {
             ? "Masquer les coordonnées"
             : "Afficher les coordonnées"}
         </button>
-        <a className="btn" href={`mailto:${props.email}`}>
-          Contacter
-        </a>
+       <Link className="btn" to={`/etudiants/${props.id}`}>
+        Détails
+        </Link>
         <button onClick={props.onModifier}>Modifier</button>
         <button className="danger" onClick={props.onSupprimer}>
           Supprimer
