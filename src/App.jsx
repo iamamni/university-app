@@ -48,39 +48,37 @@ function App() {
 
   const [filtre, setFiltre] = useState("");
 
-  // null = mode ajout, sinon = l'étudiant qu'on est en train de modifier
+
   const [etudiantAModifier, setEtudiantAModifier] = useState(null);
 
-  // AJOUTER : reçoit les données du formulaire et ajoute un id
+
   function ajouterEtudiant(nouvelEtudiant) {
     const etudiantAvecId = { ...nouvelEtudiant, id: Date.now() };
     setEtudiants((anciensEtudiants) => [...anciensEtudiants, etudiantAvecId]);
   }
 
-  // SUPPRIMER
   function supprimerEtudiant(id) {
     setEtudiants(etudiants.filter((etudiant) => etudiant.id !== id));
     if (etudiantAModifier?.id === id) {
-      setEtudiantAModifier(null); // on supprimait celui qu'on modifiait
+      setEtudiantAModifier(null); 
     }
   }
 
-  // MODIFIER (étape 1) : clic sur "Modifier" dans une carte
+
   function modifierEtudiant(etudiant) {
     setEtudiantAModifier(etudiant);
-    window.scrollTo({ top: 0, behavior: "smooth" }); // remonter vers le formulaire
+    window.scrollTo({ top: 0, behavior: "smooth" }); 
   }
 
-  // MODIFIER (étape 2) : le formulaire renvoie l'étudiant modifié
   function enregistrerModification(etudiantModifie) {
     setEtudiants((anciensEtudiants) =>
       anciensEtudiants.map((etudiant) =>
         etudiant.id === etudiantAModifier.id
-          ? { ...etudiantModifie, id: etudiant.id } // on garde le même id
+          ? { ...etudiantModifie, id: etudiant.id } 
           : etudiant
       )
     );
-    setEtudiantAModifier(null); // retour au mode ajout
+    setEtudiantAModifier(null); 
   }
 
   const etudiantsFiltres = etudiants.filter((etudiant) =>
@@ -137,5 +135,9 @@ function App() {
     </div>
   );
 }
+
+
+
+
 
 export default App;
