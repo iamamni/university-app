@@ -5,3 +5,5 @@
 .search { width: 320px; padding: 10px 14px; border: 1px solid var(--violet-clair); border-radius: 8px; }
 .liste { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; padding: 30px 20px 0; }
 .vide { color: #7a6a95; font-style: italic; }
+.info { text-align: center; margin-top: 30px; color: var(--violet-fonce); }
+.erreur { color: #c0392b; font-weight: bold; }

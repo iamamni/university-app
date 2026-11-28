@@ -39,11 +39,15 @@ function StudentForm({
   }
 
   function handleImage(e) {
-    const fichier = e.target.files[0];
-    if (fichier) {
-      setFormData({ ...formData, image: URL.createObjectURL(fichier) });
-    }
-  }
+  const fichier = e.target.files[0];
+  if (!fichier) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    setFormData((ancien) => ({ ...ancien, image: reader.result }));
+  };
+  reader.readAsDataURL(fichier);
+}
 
   function validerFormulaire() {
     const nouvellesErreurs = {};
@@ -153,6 +157,7 @@ function StudentForm({
           <option value="GLSI">GLSI</option>
           <option value="DSI">DSI</option>
           <option value="RSI">RSI</option>
+          <option value="RT">RT</option>
           <option value="LCS">LCS</option>
           <option value="LBC">LBC</option>
         </select>

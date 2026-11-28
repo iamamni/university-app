@@ -1,7 +1,13 @@
-import { useState, useContext } from "react";
+import { useState, useContext, useEffect } from "react";
 import { StudentContext } from "../context/StudentContext";
 import StudentCard from "../components/StudentCard.jsx";
 import StudentForm from "../components/StudentForm.jsx";
+import {
+  getStudents,
+  addStudent,
+  updateStudent,
+  deleteStudent,
+} from "../services/studentService";
 import "./Etudiants.css";
 
 function Etudiants() {
@@ -10,15 +16,46 @@ function Etudiants() {
   const [recherche, setRecherche] = useState("");
   const [etudiantAModifier, setEtudiantAModifier] = useState(null);
   const [afficherFormulaire, setAfficherFormulaire] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  function ajouterEtudiant(nouvelEtudiant) {
-    setEtudiants((anciens) => [...anciens, { ...nouvelEtudiant, id: Date.now() }]);
-    setAfficherFormulaire(false);
+  // Charger les étudiants depuis le backend
+  useEffect(() => {
+    async function loadStudents() {
+      try {
+        setLoading(true);
+        setError("");
+        const data = await getStudents();
+        setEtudiants(data);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+    loadStudents();
+  }, [setEtudiants]);
+
+  // Ajouter (POST)
+  async function ajouterEtudiant(nouvelEtudiant) {
+    try {
+      const etudiantAjoute = await addStudent(nouvelEtudiant);
+      setEtudiants((anciens) => [...anciens, etudiantAjoute]);
+      setAfficherFormulaire(false);
+    } catch (error) {
+      setError(error.message);
+    }
   }
 
-  function supprimerEtudiant(id) {
-    setEtudiants((anciens) => anciens.filter((e) => e.id !== id));
-    if (etudiantAModifier?.id === id) fermerFormulaire();
+  // Supprimer (DELETE)
+  async function supprimerEtudiant(id) {
+    try {
+      await deleteStudent(id);
+      setEtudiants((anciens) => anciens.filter((etudiant) => etudiant.id !== id));
+      if (etudiantAModifier?.id === id) fermerFormulaire();
+    } catch (error) {
+      setError(error.message);
+    }
   }
 
   function modifierEtudiant(etudiant) {
@@ -27,13 +64,20 @@ function Etudiants() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function enregistrerModification(etudiantModifie) {
-    setEtudiants((anciens) =>
-      anciens.map((e) =>
-        e.id === etudiantAModifier.id ? { ...etudiantModifie, id: e.id } : e
-      )
-    );
-    fermerFormulaire();
+  // Modifier (PUT)
+  async function enregistrerModification(etudiantModifie) {
+    try {
+      const etudiantMisAJour = await updateStudent(etudiantAModifier.id, etudiantModifie);
+      setEtudiants((anciens) =>
+        anciens.map((etudiant) =>
+          etudiant.id === etudiantMisAJour.id ? etudiantMisAJour : etudiant
+        )
+      );
+      setEtudiantAModifier(null);
+      setAfficherFormulaire(false);
+    } catch (error) {
+      setError(error.message);
+    }
   }
 
   function fermerFormulaire() {
@@ -78,27 +122,32 @@ function Etudiants() {
         />
       </div>
 
-      <div className="liste">
-        {etudiantsFiltres.length === 0 && <p className="vide">Aucun étudiant trouvé.</p>}
+      {loading && <p className="info">Chargement...</p>}
+      {error && <p className="info erreur">{error}</p>}
 
-        {etudiantsFiltres.map((etudiant) => (
-          <StudentCard
-            key={etudiant.id}
-            id={etudiant.id}
-            prenom={etudiant.prenom}
-            nom={etudiant.nom}
-            email={etudiant.email}
-            telephone={etudiant.telephone}
-            filiere={etudiant.filiere}
-            anneeEtude={etudiant.anneeEtude}
-            groupe={etudiant.groupe}
-            ville={etudiant.ville}
-            image={etudiant.image}
-            onSupprimer={() => supprimerEtudiant(etudiant.id)}
-            onModifier={() => modifierEtudiant(etudiant)}
-          />
-        ))}
-      </div>
+      {!loading && !error && (
+        <div className="liste">
+          {etudiantsFiltres.length === 0 && <p className="vide">Aucun étudiant trouvé.</p>}
+
+          {etudiantsFiltres.map((etudiant) => (
+            <StudentCard
+              key={etudiant.id}
+              id={etudiant.id}
+              prenom={etudiant.prenom}
+              nom={etudiant.nom}
+              email={etudiant.email}
+              telephone={etudiant.telephone}
+              filiere={etudiant.filiere}
+              anneeEtude={etudiant.anneeEtude}
+              groupe={etudiant.groupe}
+              ville={etudiant.ville}
+              image={etudiant.image}
+              onSupprimer={() => supprimerEtudiant(etudiant.id)}
+              onModifier={() => modifierEtudiant(etudiant)}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
